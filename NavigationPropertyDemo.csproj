@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    One console project that contains all 3 systems (each in its own folder/namespace):
+      - ECommerce   (Product, Category, Order, Customer, OrderDetail)
+      - Library     (Book, Author, Borrower, Loan)
+      - HealthCare  (Patient, Doctor, Appointment)
+    Each system has its own DbContext and its own database, so they never interfere.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- net8.0 is an LTS version; it also runs fine if you only have the .NET 9/10 SDK installed -->
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- EF Core provider for SQL Server (it brings EF Core itself as a dependency) -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.*" />
+  </ItemGroup>
+
+</Project>
